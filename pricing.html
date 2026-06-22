@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Packages — B Growth Studio</title>
+<style>
+  :root{
+    --black:#000000;--cream:#FFFFE6;--grey:#F2F2F2;--white:#FFFFFF;--orange:#E0580B;
+    --line:rgba(255,255,230,0.14);--hair:rgba(255,255,230,0.08);
+    --muted:rgba(255,255,230,0.55);--panel:rgba(255,255,255,0.022);
+    --sans:'PP Neue Montreal','Neue Montreal','Inter','Helvetica Neue',system-ui,sans-serif;
+    --mond:'PP Mondwest','Times New Roman',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--black);}
+  body{font-family:var(--sans);font-weight:400;color:var(--cream);
+    -webkit-font-smoothing:antialiased;line-height:1.4;
+    max-width:1200px;margin:0 auto;padding:54px 60px 46px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:26px;border-bottom:1px solid var(--line);}
+  .logo{font-family:var(--mond);font-weight:400;color:var(--white);text-align:center;line-height:.98;letter-spacing:.3px;}
+  .logo .b{font-size:36px;display:block;}
+  .logo .g,.logo .s{font-size:31px;display:block;}
+  .title-block{text-align:right;}
+  .eyebrow{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:500;}
+  .title-block h1{font-weight:500;font-size:26px;color:var(--cream);margin-top:8px;letter-spacing:.2px;}
+  .title-block .meta{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .lede{font-size:14px;color:var(--grey);margin:26px 0 4px;max-width:880px;line-height:1.55;}
+  .lede b{color:var(--cream);font-weight:500;}
+  .scope-note{font-size:12px;color:var(--muted);margin:10px 0 30px;line-height:1.5;}
+  .scope-note b{color:var(--cream);font-weight:500;}
+
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;}
+  .tier{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:26px 22px;display:flex;flex-direction:column;}
+  .tier.rec{border-color:rgba(224,88,11,0.55);border-top:2px solid var(--orange);}
+  .tier .tnum{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .tier .tnum b{color:var(--orange);font-weight:500;}
+  .tier h3{font-weight:500;font-size:21px;color:var(--cream);margin:8px 0 14px;}
+
+  .price{padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:16px;}
+  .price .big{font-size:26px;color:var(--orange);font-weight:500;letter-spacing:.3px;}
+  .price .unit{font-size:12px;color:var(--muted);margin-top:4px;}
+  .price .calc{font-size:12px;color:var(--grey);margin-top:6px;}
+
+  .focus{font-size:12.5px;color:var(--grey);margin-bottom:14px;line-height:1.45;}
+  .builds{font-size:11.5px;color:var(--orange);margin-bottom:10px;font-weight:500;}
+  .tier ul{list-style:none;margin-bottom:6px;}
+  .tier li{font-size:12.5px;color:var(--grey);padding:6px 0 6px 16px;position:relative;line-height:1.4;border-top:1px solid var(--hair);}
+  .tier li:first-child{border-top:none;}
+  .tier li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;background:var(--orange);border-radius:50%;opacity:.7;}
+  .best{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--cream);}
+  .best span{color:var(--muted);letter-spacing:.5px;text-transform:uppercase;font-size:10px;display:block;margin-bottom:3px;}
+  .addon{margin:6px 0 14px;padding:13px 14px;border:1px solid rgba(224,88,11,0.4);border-radius:10px;background:rgba(224,88,11,0.05);}
+  .addon-h{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--orange);font-weight:500;margin-bottom:5px;}
+  .addon-price{font-size:15px;color:var(--cream);font-weight:500;}
+  .addon-p{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45;}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;}
+</style>
+</head>
+<body>
+  <p class="sr-only">Service packages and pricing from B Growth Studio across three tiers by scope of work.</p>
+
+  <header>
+    <div class="logo"><span class="b">B</span><span class="g">Growth</span><span class="s">Studio</span></div>
+    <div class="title-block">
+      <div class="eyebrow">Service Packages</div>
+      <h1>Marketing &amp; Content Partnership</h1>
+      <div class="meta">Project timeline: October 2026 to March 2027 · approx. 6 months</div>
+    </div>
+  </header>
+
+  <p class="lede">Three ways to work together, by scope. Each tier builds on the one before it, so the investment grows only as the level of support does.</p>
+  <p class="scope-note">All prices in <b>CAD</b>. <b>Advertising (media) spend is separate</b> and billed at cost; these figures cover B Growth Studio's work only.</p>
+
+  <div class="cols3">
+
+    <div class="tier">
+      <div class="tnum">Tier <b>01</b></div>
+      <h3>Foundation</h3>
+      <div class="price">
+        <div class="big">$2,000</div>
+        <div class="unit">one time setup</div>
+      </div>
+      <div class="focus">Everything needed to launch, set up so you can run the content yourself.</div>
+      <ul>
+        <li>Marketing strategy and content pillars</li>
+        <li>Instagram content templates</li>
+        <li>Media kit</li>
+        <li>Launch content plan</li>
+        <li>Asset organization and setup</li>
+      </ul>
+      <div class="addon">
+        <div class="addon-h">Optional · Consulting</div>
+        <div class="addon-price">$200 <span style="font-size:12px;color:var(--muted);font-weight:400;">per 75 min session</span></div>
+        <div class="addon-p">Weekly or every two weeks. Includes a strategy plan shaped by that week's performance.</div>
+      </div>
+      <div class="best"><span>Best for</span>Getting a strong foundation in place, then managing posting on your own with guidance.</div>
+    </div>
+
+    <div class="tier rec">
+      <div class="tnum">Tier <b>02</b> · Recommended</div>
+      <h3>Content Partner</h3>
+      <div class="price">
+        <div class="big">$1,000 <span style="font-size:13px;color:var(--muted);font-weight:400;">/ month</span></div>
+        <div class="unit">plus $2,000 one time setup</div>
+      </div>
+      <div class="focus">A consistent, polished presence, with your content edited and posted for you.</div>
+      <div class="builds">Everything in Foundation, plus:</div>
+      <ul>
+        <li>8 to 12 posts per month from your footage, across 2 platforms</li>
+        <li>Minor edits and final polish on your content</li>
+        <li>Posting and scheduling</li>
+        <li>Caption writing</li>
+        <li>Monthly content planning and calendar</li>
+        <li>Coordination with your web and branding designer</li>
+        <li>Ongoing marketing guidance</li>
+      </ul>
+      <div class="best"><span>Best for</span>A steady, professional presence without you having to handle most of the content.</div>
+    </div>
+
+    <div class="tier">
+      <div class="tnum">Tier <b>03</b></div>
+      <h3>Full Partner</h3>
+      <div class="price">
+        <div class="big">$1,500 <span style="font-size:13px;color:var(--muted);font-weight:400;">/ month</span></div>
+        <div class="unit">plus $2,000 one time setup</div>
+      </div>
+      <div class="focus">A complete marketing partner driving bookings and visibility.</div>
+      <div class="builds">Everything in Content Partner, plus:</div>
+      <ul>
+        <li>Higher content volume across platforms</li>
+        <li>Announcement templates rolled out for each festival, gallery and school booking</li>
+        <li>PR and outreach coordination with venues and media</li>
+        <li>Priority support throughout</li>
+      </ul>
+      <div class="best"><span>Best for</span>Maximum reach and bookings, with the most done for you.</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div>Prices are a guide and can be tailored once the final scope is confirmed.</div>
+    <div>Prepared by B Growth Studio</div>
+  </footer>
+</body>
+</html>
