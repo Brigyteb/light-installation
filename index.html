@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing &amp; Growth Strategy — B Growth Studio</title>
+<style>
+  :root{
+    --black:#000000;--cream:#FFFFE6;--grey:#F2F2F2;--white:#FFFFFF;--orange:#E0580B;
+    --line:rgba(255,255,230,0.14);--hair:rgba(255,255,230,0.08);
+    --muted:rgba(255,255,230,0.55);--panel:rgba(255,255,255,0.022);
+    --sans:'PP Neue Montreal','Neue Montreal','Inter','Helvetica Neue',system-ui,sans-serif;
+    --mond:'PP Mondwest','Times New Roman',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--black);}
+  body{font-family:var(--sans);font-weight:400;color:var(--cream);
+    -webkit-font-smoothing:antialiased;line-height:1.4;
+    max-width:1300px;margin:0 auto;padding:54px 60px 46px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:26px;border-bottom:1px solid var(--line);}
+  .logo{font-family:var(--mond);font-weight:400;color:var(--white);text-align:center;line-height:.98;letter-spacing:.3px;}
+  .logo .b{font-size:36px;display:block;}
+  .logo .g,.logo .s{font-size:31px;display:block;}
+  .title-block{text-align:right;}
+  .eyebrow{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:500;}
+  .title-block h1{font-weight:500;font-size:26px;color:var(--cream);margin-top:8px;letter-spacing:.2px;}
+  .title-block .meta{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .lede{font-size:14px;color:var(--grey);margin:26px 0 6px;max-width:880px;line-height:1.55;}
+  .lede b{color:var(--cream);font-weight:500;}
+
+  .section{margin-top:40px;}
+  .section-head{display:flex;align-items:baseline;gap:13px;margin-bottom:8px;}
+  .section-head .num{font-weight:500;font-size:12px;color:var(--orange);letter-spacing:1px;}
+  .section-head h2{font-weight:500;font-size:17px;color:var(--cream);letter-spacing:.3px;}
+  .section-note{font-size:12px;color:var(--muted);margin-bottom:18px;}
+  .disclaimer{font-size:12px;color:var(--muted);margin:-2px 0 20px;line-height:1.5;}
+  .disclaimer b{color:var(--cream);font-weight:500;}
+
+  /* panels */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px 22px 18px;}
+  .panel-head{padding-bottom:14px;border-bottom:1px solid var(--hair);margin-bottom:6px;}
+  .panel-head .pt{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream);font-weight:500;}
+  .panel-head .ps{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .plat{padding:15px 0;border-bottom:1px solid var(--hair);}
+  .plat:last-of-type{border-bottom:none;}
+  .pname{font-weight:500;font-size:15px;color:var(--cream);margin-bottom:8px;}
+  .aud{display:flex;align-items:baseline;gap:10px;font-size:12.5px;padding:3px 0;line-height:1.35;}
+  .atag{flex:0 0 70px;font-size:9px;letter-spacing:1.1px;text-transform:uppercase;font-weight:500;padding-top:1px;}
+  .atag.r1{color:var(--orange);} .atag.r2{color:var(--cream);} .atag.r3{color:var(--muted);}
+  .atext{color:var(--grey);}
+  .also{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5;}
+  .also b{color:var(--cream);font-weight:500;}
+
+  /* paid */
+  .paid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .paid-item{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 18px;}
+  .paid-item .name{font-weight:500;font-size:14px;color:var(--cream);}
+  .paid-item .desc{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.5;}
+  .paid-note{font-size:12px;color:var(--muted);margin-top:18px;font-style:italic;}
+
+  /* tiers */
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+  .tier{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px 20px;}
+  .tier.rec{border-color:rgba(224,88,11,0.5);border-top:2px solid var(--orange);}
+  .tier .tnum{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .tier .tnum b{color:var(--orange);font-weight:500;}
+  .tier h3{font-weight:500;font-size:19px;color:var(--cream);margin:7px 0 9px;}
+  .tier .blabel{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+  .tier .budget{font-size:15px;color:var(--orange);font-weight:500;margin-top:2px;}
+  .tier .budget span{color:var(--muted);font-weight:400;font-size:12px;}
+  .tier .focus{font-size:12.5px;color:var(--grey);margin:13px 0 14px;line-height:1.45;}
+  .tier .builds{font-size:11.5px;color:var(--orange);margin-bottom:10px;font-weight:500;}
+  .tier ul{list-style:none;}
+  .tier li{font-size:12.5px;color:var(--grey);padding:6px 0 6px 16px;position:relative;line-height:1.4;border-top:1px solid var(--hair);}
+  .tier li:first-child{border-top:none;}
+  .tier li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;background:var(--orange);border-radius:50%;opacity:.7;}
+  .tier .outcome{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--cream);}
+  .tier .outcome span{color:var(--muted);letter-spacing:.5px;text-transform:uppercase;font-size:10px;display:block;margin-bottom:3px;}
+
+  footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;}
+</style>
+</head>
+<body>
+  <p class="sr-only">Marketing and growth strategy: each platform with its audiences ranked primary, secondary and thirdly, paid advertising, and three advertising budget tiers, prepared by B Growth Studio.</p>
+
+  <header>
+    <div class="logo"><span class="b">B</span><span class="g">Growth</span><span class="s">Studio</span></div>
+    <div class="title-block">
+      <div class="eyebrow">Marketing &amp; Growth Strategy</div>
+      <h1>Interactive Sound &amp; Light Installation</h1>
+      <div class="meta">Project timeline: October 2026 to March 2027</div>
+    </div>
+  </header>
+
+  <p class="lede">Growth for an interactive installation is driven by two things: <b>content that audiences want to share</b> and <b>direct relationships with the venues that host it</b>. Paid advertising amplifies what is already working; it does not replace it. Each channel below lists the audiences it reaches, ranked from most to least important.</p>
+
+  <!-- 01 CHANNELS -->
+  <div class="section">
+    <div class="section-head"><span class="num">01</span><h2>Channel Strategy</h2></div>
+    <div class="section-note">For every platform, the audiences are ranked: primary, secondary, thirdly.</div>
+    <div class="cols2">
+
+      <div class="panel">
+        <div class="panel-head"><div class="pt">Audience &amp; Content</div><div class="ps">Growing a following and documenting the work</div></div>
+
+        <div class="plat">
+          <div class="pname">Instagram</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Art and festival fans across the city</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">The local creative and queer community</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Fellow artists and potential collaborators</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">TikTok</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">New audiences discovering the work for the first time</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">The younger festival and music crowd</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Sound and ASMR niche communities</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">Pinterest</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Event and party planners sourcing experiences</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">Experiential and interior designers</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">People building festival and event mood boards</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">YouTube</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Organizers reviewing the full highlight reel</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">People researching the project after seeing it</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">The maker and tech community</span></div>
+        </div>
+
+        <div class="also">Everything drives to the <b>project website</b>, the central booking hub with the reel, specs and an enquiry form.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div class="pt">Outreach &amp; Bookings</div><div class="ps">Reaching the venues and partners that host the work</div></div>
+
+        <div class="plat">
+          <div class="pname">Direct email outreach</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Festival programmers and event organizers</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">Gallery curators</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Schools, libraries and community centres</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">Instagram DMs</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Companies and brands for activations</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">Event and festival organizers</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Associations and community groups</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">Facebook Groups</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Local community and neighbourhood groups</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">Parent and family event groups</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Queer and arts community groups</span></div>
+        </div>
+
+        <div class="plat">
+          <div class="pname">LinkedIn</div>
+          <div class="aud"><span class="atag r1">Primary</span><span class="atext">Institutions and cultural organizations</span></div>
+          <div class="aud"><span class="atag r2">Secondary</span><span class="atext">Potential sponsors and partners</span></div>
+          <div class="aud"><span class="atag r3">Thirdly</span><span class="atext">Curators and arts administrators</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 02 PAID -->
+  <div class="section">
+    <div class="section-head"><span class="num">02</span><h2>Paid Advertising</h2></div>
+    <div class="section-note">Used to amplify the channels above once content is proven.</div>
+    <div class="paid-grid">
+      <div class="paid-item"><div class="name">Meta Ads (Instagram &amp; Facebook)</div><div class="desc">The primary paid channel. Targets specific cities and regions, reconnects with people who have already visited the website, and promotes upcoming event dates.</div></div>
+      <div class="paid-item"><div class="name">TikTok Ads</div><div class="desc">Puts paid spend behind the top performing videos to extend their reach to a much larger, relevant audience.</div></div>
+      <div class="paid-item"><div class="name">Google Ads (Search)</div><div class="desc">Appears when people actively search to book or rent an installation, capturing high intent enquiries from organizers.</div></div>
+    </div>
+    <div class="paid-note">Paid spend scales with the chosen tier below and is always directed at content and audiences that have already proven to perform.</div>
+  </div>
+
+  <!-- 03 AD BUDGET TIERS -->
+  <div class="section">
+    <div class="section-head"><span class="num">03</span><h2>Advertising Budget Tiers</h2></div>
+    <p class="disclaimer">All figures below refer to <b>advertising (media) spend only</b>: the money paid directly to platforms such as Meta, TikTok and Google. <b>B Growth Studio's service fees are quoted separately and are not included</b> in these amounts.</p>
+    <div class="cols3">
+
+      <div class="tier">
+        <div class="tnum">Tier <b>01</b></div>
+        <h3>Launch</h3>
+        <div class="blabel">Ad spend</div>
+        <div class="budget">~$100 to $300<span> / month</span></div>
+        <div class="focus">Establish presence, document the build, and secure the first bookings.</div>
+        <ul>
+          <li>Social profiles set up with branded content templates</li>
+          <li>2 to 3 posts per week from build footage</li>
+          <li>Media kit (v1) plus outreach to a warm shortlist of aligned venues</li>
+          <li>Paid boosting focused on the strongest posts</li>
+        </ul>
+        <div class="outcome"><span>Outcome</span>Proof of concept, first bookings, and a content library started.</div>
+      </div>
+
+      <div class="tier rec">
+        <div class="tnum">Tier <b>02</b> · Recommended</div>
+        <h3>Growth</h3>
+        <div class="blabel">Ad spend</div>
+        <div class="budget">~$300 to $800<span> / month</span></div>
+        <div class="focus">Scale bookings across all venue types and build regional awareness across BC.</div>
+        <div class="builds">Everything in Launch, plus:</div>
+        <ul>
+          <li>Consistent content across platforms plus artist collaborations</li>
+          <li>Four tailored media kits (festivals · galleries · schools · community events)</li>
+          <li>Festival application calendar plus PR outreach to local media</li>
+          <li>Retargeting and event promotion ad campaigns</li>
+        </ul>
+        <div class="outcome"><span>Outcome</span>Steady bookings, a growing audience, and earned media coverage.</div>
+      </div>
+
+      <div class="tier">
+        <div class="tnum">Tier <b>03</b></div>
+        <h3>Flagship</h3>
+        <div class="blabel">Ad spend</div>
+        <div class="budget">~$1,500 to $4,000+<span> / month</span></div>
+        <div class="focus">Position the installation as a touring work with a national profile.</div>
+        <div class="builds">Everything in Growth, plus:</div>
+        <ul>
+          <li>Produced content series plus a build documentary</li>
+          <li>Paid creator partnerships</li>
+          <li>Full booking pipeline targeting major festivals, school boards &amp; library systems</li>
+          <li>Full funnel advertising around each tour stop</li>
+          <li>Sponsorship &amp; partnership outreach</li>
+        </ul>
+        <div class="outcome"><span>Outcome</span>A sustainable booking pipeline and strong assets for future grants.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div>Recommendation: begin content capture at the very start of the build. Early footage is irreplaceable.</div>
+    <div>Prepared by B Growth Studio</div>
+  </footer>
+</body>
+</html>
